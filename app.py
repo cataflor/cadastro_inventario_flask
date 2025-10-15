@@ -44,18 +44,17 @@ def recuperar_do_arquivo():
     except FileNotFoundError:
         return []
 
-# Configuração do Flask, não esquecer de instalar o Flask
+
 app = Flask(__name__)
         
 @app.route('/', methods=['GET', 'POST'])
 def index():
     itens = recuperar_do_arquivo()
     
-    # Adiciona novos itens caso o formulário seja submetido
+
     if request.method == 'POST':
         if 'acao' in request.form and request.form['acao'] == 'adicionar':
             adicionar_item(itens)
-            # Volta para a página principal após adicionar
             return redirect(url_for('index')) 
     
     return render_template('index.html', itens=itens)
